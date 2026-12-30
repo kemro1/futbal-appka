@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prvý dotyk</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#06151e">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Prvý dotyk">
 <meta name="claude:search" content="Clickable prototype of a youth football academy app in Slovak. Enter as a parent, coach or admin, answer event invitations, see team totals, mark attendance, rate players, record goals, post on the board, send messages and manage people. Pitch-green and cone-orange look with drawn jerseys. Also: football club portal, team management app.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Rubik:wght@400;500;600;700;800&display=swap">
 <style>
@@ -248,4 +253,5 @@ document.addEventListener('change',e=>{const x=e.target;if(x.dataset.u){const u=
 addEventListener('hashchange',draw);
 document.querySelectorAll('.logo').forEach(e=>e.innerHTML='<span class="crest" aria-hidden="true"><svg viewBox="0 0 50 58" width="50" height="58"><path d="M25 5l18 5v18c0 12-7 20-18 25C14 48 7 40 7 28V10z" fill="#145b73"/><circle cx="25" cy="27" r="11.5" fill="#fff"/><path d="M25 21l5.7 4.2-2.2 6.7h-7l-2.2-6.7z" fill="#06151e"/><path d="M25 21v-5.5M30.700 25.200l5.200-1.700M28.500 31.900l3.300 4.400M21.500 31.900l-3.300 4.400M19.300 25.200l-5.200-1.700" stroke="#06151e" stroke-width="1.800"/></svg></span><span>Prvý dotyk<small>Futbalová akadémia</small></span>');
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,role,U,D}));const go=d=>{if(d?.S){S=d.S;role=d.role;U=d.U;D=d.D}draw()};hot?.ready?hot.ready(go):go(hot?.data);
+if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>

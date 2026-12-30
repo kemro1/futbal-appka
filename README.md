@@ -6,9 +6,17 @@ Klikateľný prototyp appky pre mládežnícku futbalovú akadémiu. Roly: rodi�
 
 Otvor `index.html` v prehliadači. Nič sa neinštaluje ani nezostavuje.
 
+## Inštalácia na mobil
+
+Otvor https://kemro1.github.io/futbal-appka/ a pridaj ju na plochu:
+
+- Android (Chrome): menu, Pridať na plochu alebo Inštalovať
+- iPhone (Safari): Zdieľať, Pridať na plochu
+
 ## Čo je kde
 
 - `index.html`: celá appka (HTML, CSS aj JavaScript)
+- `manifest.webmanifest`, `sw.js`, `icons/`: inštalácia na plochu a spustenie bez internetu
 - `tests/smoke.py`: prejde všetky roly a stránky na mobile aj desktope
 
 Test: `pip install playwright && playwright install chromium && python tests/smoke.py`.

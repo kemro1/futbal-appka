@@ -1,3 +1,4 @@
 *.png
 __pycache__/
 .env
+!icons/*.png
