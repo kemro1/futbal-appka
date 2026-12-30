@@ -27,8 +27,7 @@ a{color:var(--link)}.mut{color:var(--mut)}small{font-size:14px}.row{display:flex
 .login-story{position:relative;min-height:630px;display:flex;flex-direction:column;justify-content:space-between}
 .login-head{display:flex;gap:14px;align-items:center;justify-content:space-between}
 .crest{display:grid;place-items:center;position:relative;flex:none;width:50px;height:58px;background:#fff;border-radius:9px;color:#06151e;overflow:hidden}
-.crest span{font-size:11px;font-weight:800;line-height:1.15;text-align:center;padding:4px}
-.crest img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:3px}
+.crest svg{width:100%;height:100%}
 .club{display:flex;align-items:center;gap:10px;color:#fff;font-size:19px;font-weight:700;line-height:1.1}
 .login-copy{position:relative;z-index:1;align-self:start;margin-top:30px}
 #login h1{font-size:clamp(76px,10vw,148px);font-family:'Barlow Condensed','Arial Narrow',Rubik,system-ui,sans-serif;font-style:italic;line-height:.81;letter-spacing:-.025em;text-transform:uppercase;margin:0 0 22px}
@@ -60,7 +59,7 @@ a{color:var(--link)}.mut{color:var(--mut)}small{font-size:14px}.row{display:flex
 </style>
 <section id="login">
 <div class="in"><div class="login-story">
-<div class="login-head"><div class="club"><span class="crest" aria-hidden="true"><span>SFC</span><img src="https://spojefc.sk/assets/crest-clean.webp" alt="" width="50" height="58" onerror="this.hidden=true"></span><span>Spoje FC</span></div><div class="lang" id="ll"></div></div>
+<div class="login-head"><div class="club"><span class="crest" aria-hidden="true"><svg viewBox="0 0 50 58" width="50" height="58"><path d="M25 5l18 5v18c0 12-7 20-18 25C14 48 7 40 7 28V10z" fill="#145b73"/><circle cx="25" cy="27" r="11.5" fill="#fff"/><path d="M25 21l5.7 4.2-2.2 6.7h-7l-2.2-6.7z" fill="#06151e"/><path d="M25 21v-5.5M30.700 25.200l5.200-1.700M28.500 31.900l3.300 4.400M21.500 31.900l-3.300 4.400M19.300 25.200l-5.200-1.700" stroke="#06151e" stroke-width="1.800"/></svg></span><span>Futbalová akadémia</span></div><div class="lang" id="ll"></div></div>
 <div class="login-copy"><h1>Prvý<br>dotyk</h1><p data-t="tag">Tréningy, zápasy a pokroky malých futbalistov na jednom mieste.</p></div>
 <svg class="login-art" viewBox="0 0 560 280" aria-hidden="true">
 <defs><linearGradient id="turf" x2="1" y2="1"><stop stop-color="#167389"/><stop offset="1" stop-color="#103744"/></linearGradient><radialGradient id="ball" cx=".35" cy=".25" r=".75"><stop stop-color="#fff"/><stop offset=".7" stop-color="#edf0e6"/><stop offset="1" stop-color="#a8b8b9"/></radialGradient></defs>
@@ -247,6 +246,6 @@ document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='lf'){
 document.addEventListener('input',e=>{const x=e.target;if(x.type=='range')x.previousElementSibling.textContent=x.value;if('d'in x.dataset)D[x.id]=x.value;if(x.id=='uq'){U.q=x.value;$('#ul').innerHTML=ulist()}});
 document.addEventListener('change',e=>{const x=e.target;if(x.dataset.u){const u=S.users.find(q=>q.id==x.dataset.u);u.r=x.value;log(`Zmena roly: ${u.n}, ${T[u.r][0]}`);save();note('Rola zmenená')}if(x.dataset.c){S.coach[x.dataset.c]=x.value;log(`Tréner ${x.dataset.c}: ${x.value}`);save();note('Tréner priradený')}if(x.id=='docf'&&x.files[0]){(S.doc[x.dataset.id]??=[]).push({t:x.files[0].name});draw()}});
 addEventListener('hashchange',draw);
-document.querySelectorAll('.logo').forEach(e=>e.innerHTML='<span class="crest" aria-hidden="true"><span>SFC</span><img src="https://spojefc.sk/assets/crest-clean.webp" alt="" width="50" height="58" onerror="this.hidden=true"></span><span>Prvý dotyk<small>Spoje FC</small></span>');
+document.querySelectorAll('.logo').forEach(e=>e.innerHTML='<span class="crest" aria-hidden="true"><svg viewBox="0 0 50 58" width="50" height="58"><path d="M25 5l18 5v18c0 12-7 20-18 25C14 48 7 40 7 28V10z" fill="#145b73"/><circle cx="25" cy="27" r="11.5" fill="#fff"/><path d="M25 21l5.7 4.2-2.2 6.7h-7l-2.2-6.7z" fill="#06151e"/><path d="M25 21v-5.5M30.700 25.200l5.200-1.700M28.500 31.900l3.300 4.400M21.500 31.900l-3.300 4.400M19.300 25.200l-5.200-1.700" stroke="#06151e" stroke-width="1.800"/></svg></span><span>Prvý dotyk<small>Futbalová akadémia</small></span>');
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,role,U,D}));const go=d=>{if(d?.S){S=d.S;role=d.role;U=d.U;D=d.D}draw()};hot?.ready?hot.ready(go):go(hot?.data);
 }</script></body></html>
